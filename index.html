@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="aeb" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>❤️ كان يا ما كان... — رحلة حب</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+    ÉCRAN D'ACCUEIL
+    ============================================================ -->
+    <section id="screen-home" class="screen active" role="main" aria-label="الصفحة الرئيسية للرحلة">
+        <div class="home-container glass-card">
+
+            <!-- Logo / Titre -->
+            <div class="logo-area">
+                <div class="logo-icon" aria-hidden="true">❤️</div>
+                <h1 class="game-title">كان يا ما كان...</h1>
+                <p class="subtitle">رحلة حب بين قلبين 💕</p>
+            </div>
+
+            <!-- Menu principal -->
+            <nav class="home-menu" aria-label="القائمة الرئيسية">
+                <button class="btn btn-primary btn-large" data-action="play" aria-label="أبدا الرحلة">
+                    <span aria-hidden="true">🚀</span> أبدا الرحلة
+                </button>
+                <button class="btn btn-secondary" data-action="settings" aria-label="الإعدادات">
+                    <span aria-hidden="true">⚙️</span> إعدادات
+                </button>
+                <button class="btn btn-secondary" data-action="rules" aria-label="القوانين">
+                    <span aria-hidden="true">📖</span> القوانين
+                </button>
+                <button class="btn btn-secondary" data-action="stats" aria-label="الإحصائيات">
+                    <span aria-hidden="true">🏆</span> إحصائيات
+                </button>
+                <button class="btn btn-secondary" data-action="fullscreen" aria-label="ملء الشاشة">
+                    <span aria-hidden="true">⛶</span> ملء الشاشة
+                </button>
+                <button class="btn btn-secondary" data-action="theme" aria-label="الوضع الليلي">
+                    <span aria-hidden="true">🌙</span> وضع ليلي
+                </button>
+            </nav>
+
+            <!-- Footer -->
+            <div class="home-footer">
+                <span>💕 لكل قلب يحب</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ÉCRAN CONFIGURATION (noms des joueurs)
+    ============================================================ -->
+    <section id="screen-players" class="screen" role="dialog" aria-label="تسمية اللاعبين">
+        <div class="players-container glass-card">
+            <h2>شنوة أساميكم؟</h2>
+            <form id="players-form" novalidate>
+                <div class="field-group">
+                    <label for="player1">القلب الأول 💙</label>
+                    <input type="text" id="player1" name="player1" placeholder="مثلا: حمودي" maxlength="20" autocomplete="given-name" />
+                </div>
+                <div class="field-group">
+                    <label for="player2">القلب الثاني ❤️</label>
+                    <input type="text" id="player2" name="player2" placeholder="مثلا: مرام" maxlength="20" autocomplete="given-name" />
+                </div>
+                <div class="actions-row">
+                    <button type="button" class="btn btn-secondary" data-action="back-home">🔙 رجوع</button>
+                    <button type="submit" class="btn btn-primary">🚀 نبداو</button>
+                </div>
+            </form>
+            <p class="hint">(إذا خليت الحقل فارغ، نختارلك اسم)</p>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ÉCRAN DE JEU
+    ============================================================ -->
+    <section id="screen-game" class="screen" role="main" aria-label="شاشة اللعب">
+        <div class="game-container">
+
+            <!-- En-tête avec progression -->
+            <header class="game-header">
+                <div class="chapter-info">
+                    <span class="chapter-badge" id="chapter-badge">الفصل 1</span>
+                    <span class="chapter-title" id="chapter-title">🌱 كان يا ما كان...</span>
+                </div>
+                <div class="game-round">
+                    <span id="question-counter">السؤال 1 / 10</span>
+                </div>
+            </header>
+
+            <!-- Zone de la question -->
+            <div class="card-area">
+                <div class="card glass-card" id="game-card">
+                    <div class="card-player" id="card-player">دور حمودي</div>
+                    <div class="card-text" id="card-text">
+                        شنية أول حاجة لفتت نظرك في شريكك؟
+                    </div>
+                    <div class="card-hint" id="card-hint">💭 فكر مليان و جاوب بصدق</div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="game-actions">
+                <button class="btn btn-action" data-action="next" aria-label="السؤال التالي">
+                    <span aria-hidden="true">➡️</span> جاوبت
+                </button>
+                <button class="btn btn-action secondary" data-action="back-home" aria-label="رجوع للقائمة">
+                    <span aria-hidden="true">🏠</span>
+                </button>
+            </div>
+
+            <!-- Message de progression -->
+            <div class="progress-message" id="progress-message">
+                💕 تقدم في الرحلة
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ÉCRAN RÈGLES
+    ============================================================ -->
+    <section id="screen-rules" class="screen" role="dialog" aria-label="القوانين">
+        <div class="rules-container glass-card">
+            <h2>📖 القوانين</h2>
+            <div class="rules-content">
+                <p>❤️ هذه رحلة حب، موش مسابقة.</p>
+                <p>📚 الرحلة تحتوي على 7 فصول، كل فصل فيه 10 أسئلة.</p>
+                <p>🔄 الإجابة تكون بالدور بينكم.</p>
+                <p>💬 جاوبو بصدق و من قلبكم.</p>
+                <p>🌟 الهدف موش النقاط... الهدف هو إنكم تتعرفو على بعض أكثر.</p>
+                <p>📖 القصة مستوحاة من حكاية "كان يا ما كان..."</p>
+                <p>❤️ كل فصل يزيد في العمق و القرب بينكم.</p>
+            </div>
+            <button class="btn btn-secondary" data-action="back-home">🔙 رجوع</button>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ÉCRAN STATISTIQUES
+    ============================================================ -->
+    <section id="screen-stats" class="screen" role="dialog" aria-label="الإحصائيات">
+        <div class="stats-container glass-card">
+            <h2>🏆 إحصائيات الرحلة</h2>
+            <div class="stats-grid">
+                <div class="stat-item"><span class="stat-label">فصول كملتها:</span> <span id="stat-chapters">0 / 7</span></div>
+                <div class="stat-item"><span class="stat-label">أسئلة جاوبت:</span> <span id="stat-questions">0</span></div>
+                <div class="stat-item"><span class="stat-label">وقت الرحلة:</span> <span id="stat-time">00:00</span></div>
+                <div class="stat-item"><span class="stat-label">آخر فصل:</span> <span id="stat-last-chapter">-</span></div>
+                <div class="stat-item"><span class="stat-label">القلب الأول:</span> <span id="stat-player1">-</span></div>
+                <div class="stat-item"><span class="stat-label">القلب الثاني:</span> <span id="stat-player2">-</span></div>
+            </div>
+            <button class="btn btn-secondary" data-action="back-home">🔙 رجوع</button>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ÉCRAN PARAMÈTRES
+    ============================================================ -->
+    <section id="screen-settings" class="screen" role="dialog" aria-label="الإعدادات">
+        <div class="settings-container glass-card">
+            <h2>⚙️ الإعدادات</h2>
+            <form id="settings-form">
+                <div class="setting-item">
+                    <label for="setting-music">🎵 موسيقى</label>
+                    <input type="checkbox" id="setting-music" checked />
+                </div>
+                <div class="setting-item">
+                    <label for="setting-sound">🔊 مؤثرات صوتية</label>
+                    <input type="checkbox" id="setting-sound" checked />
+                </div>
+                <div class="setting-item">
+                    <label for="setting-animations">✨ أنيميشن</label>
+                    <input type="checkbox" id="setting-animations" checked />
+                </div>
+                <div class="setting-item">
+                    <label for="setting-theme">🌙 الوضع الليلي</label>
+                    <input type="checkbox" id="setting-theme" />
+                </div>
+                <div class="actions-row">
+                    <button type="button" class="btn btn-secondary" data-action="reset-game">🔄 إعادة تعيين الرحلة</button>
+                </div>
+                <div class="actions-row">
+                    <button type="button" class="btn btn-secondary" data-action="back-home">🔙 رجوع</button>
+                    <button type="submit" class="btn btn-primary">💾 حفظ الإعدادات</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    OVERLAY DE FIN DE LA ROUTE
+    ============================================================ -->
+    <div id="overlay-end" class="overlay hidden" role="dialog" aria-label="نهاية الرحلة">
+        <div class="overlay-content glass-card">
+            <h2>🎉 مبروك!</h2>
+            <p id="end-message">
+                كملتو الرحلة الكاملة... 7 فصول، 70 سؤال، و قلبين حبّو بعض أكثر. ❤️
+            </p>
+            <p class="end-quote">
+                "وبعد ما اختاروا بعضهم مرة... بقوا كل نهار يعاودوا يختاروا بعضهم من جديد." 🤍
+            </p>
+            <div class="end-scores">
+                <span>💕</span>
+            </div>
+            <button class="btn btn-primary" data-action="play-again">🔄 أبدا من جديد</button>
+            <button class="btn btn-secondary" data-action="back-home">🏠 للقائمة</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    OVERLAY DE CHANGEMENT DE CHAPITRE
+    ============================================================ -->
+    <div id="overlay-chapter" class="overlay hidden" role="dialog" aria-label="فصل جديد">
+        <div class="overlay-content glass-card chapter-transition">
+            <span class="chapter-icon" id="chapter-icon">🌱</span>
+            <h2 id="chapter-transition-title">الفصل 1</h2>
+            <p id="chapter-transition-sub">كان يا ما كان...</p>
+            <button class="btn btn-primary" data-action="start-chapter">🚀 نبداو الفصل</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
